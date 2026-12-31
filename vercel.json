@@ -1,4 +1,7 @@
 {
+  "builds": [
+    { "src": "docs/*.md", "use": "@vercel/static" }
+  ],
   "rewrites": [
     { "source": "/platform", "destination": "/platform.html" },
     { "source": "/launch", "destination": "/launch.html" },

@@ -16,3 +16,13 @@ document.querySelectorAll('.faq-item h3').forEach(function (heading) {
     heading.parentElement.classList.toggle('open');
   });
 });
+
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', updateNav, {passive: true});
+  updateNav();
+}());

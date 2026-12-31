@@ -1,5 +1,13 @@
+.git/
+.github/
+.vercel/
+__pycache__/
+uosa-hub/
+uosa-agent/
 video/
 _build.py
 _sec_*.html
 full_*.png
 preview_*.png
+uosa_hero.mp4
+uosa_hero_poster.jpg
