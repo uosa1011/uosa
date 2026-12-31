@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UOSA — Technical Launch Plan</title><meta name="description" content="Technical launch plan for UOSA: architecture, phases, gates and deployment runbook."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/site.css"></head>
+<body>
+<nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo">▮ UNLIMITED OPEN SOURCE AI</a><button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button><div class="nav-links" id="navLinks"><a href="/">HOME</a><a href="/platform.html">PLATFORM</a><a href="/launch.html" class="active">LAUNCH</a><a href="/docs.html">DOCS</a><a href="/partners.html">PARTNERS</a><a href="/dashboard.html">DASHBOARD</a><a href="mailto:hello@uosa.io" class="nav-cta">CONTACT</a></div></div></nav>
+<header class="hero"><div class="container"><span class="label">Technical launch · only the technical launch</span><h1>From local preview<br><span class="accent">to an effective public launch.</span></h1><p class="sub">A phase-based plan with explicit acceptance gates. No phase is declared complete without a test, log or live endpoint.</p><div class="status-banner"><strong>Baseline:</strong> local technical preview. P0 is complete; P1 JSON persistence, API key and durable outbox are implemented, with production gates still open.</div><div class="button-row"><a class="btn btn-primary" href="/docs.html">OPEN QUICKSTART →</a><a class="btn btn-ghost" href="/TECHNICAL_LAUNCH_PLAN.md">MARKDOWN PLAN</a></div></div></header>
+<section class="section" id="architecture"><div class="container"><span class="label">01 · Architecture</span><h2>Hub coordinates. Agent executes.</h2><pre>Client → Hub :9000 → Agent :8443 → Ollama-compatible engine :11434
+             ↑                         |
+             └──── result callback ◄────┘</pre><p>The Hub is not a model shard. Agents execute local inference and report results. For remote deployments, the Hub must reach each Agent through its registered endpoint.</p></div></section>
+<section class="section" id="phases"><div class="container"><span class="label">02 · Phases and gates</span><h2>Launch in verifiable steps.</h2><div class="timeline"><div class="phase"><span class="phase-id">P0</span><div><h3>Local prototype — complete</h3><p>Hub + Agent + tests + smoke test + docs + dashboard. Gate: unit/race tests and <code>run_test.sh</code> pass.</p></div></div><div class="phase"><span class="phase-id">P1</span><div><h3>Production hardening — in progress</h3><p>JSON persistence, API keys and durable result outbox are implemented. Graceful shutdown, real-engine and multi-node tests remain. Gate: restart and dropout tests pass.</p></div></div><div class="phase"><span class="phase-id">P2</span><div><h3>Public testnet</h3><p>VPS Hub, TLS, published installer, 10 seed nodes and live dashboard. Gate: 10 unique nodes online for 24h and real jobs per node.</p></div></div><div class="phase"><span class="phase-id">P3</span><div><h3>Post-training proof</h3><p>Multi-node fine-tuning/federated round with checkpoints and benchmarks. Gate: published logs and centralized comparison.</p></div></div><div class="phase"><span class="phase-id">P4</span><div><h3>Controlled scale</h3><p>Reputation, scheduling, credits and measured operations. Gate: 1,000 nodes and 10,000 jobs with raw metrics.</p></div></div></div></div></section>
+<section class="section" id="runbook"><div class="container"><span class="label">03 · Local runbook</span><h2>Run the current preview.</h2><pre><span class="dim"># Terminal 1 — Hub</span>
+cd uosa-hub
+go build -o uosa-hub .
+export UOSA_HUB_STATE="$PWD/hub-state.json"
+export UOSA_HUB_API_KEY="replace-with-a-long-random-secret"
+./uosa-hub
+
+<span class="dim"># Terminal 2 — Agent</span>
+cd uosa-agent
+go build -o uosa-agent .
+export UOSA_HUB_URL=http://127.0.0.1:9000
+export UOSA_HUB_API_KEY="replace-with-a-long-random-secret"
+export UOSA_AGENT_OUTBOX="$PWD/agent-outbox.json"
+export UOSA_AGENT_ENDPOINT=http://127.0.0.1:8443
+export UOSA_NODE_ID=local-node
+./uosa-agent
+
+<span class="dim"># Terminal 3 — authenticated job</span>
+curl -sS -X POST http://127.0.0.1:9000/v1/jobs \
+  -H 'Authorization: Bearer replace-with-a-long-random-secret' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_NAME","prompt":"Hello","max_tokens":32}'</pre><p>If Go is not in <code>PATH</code> on this machine, use <code>/home/rooter/go/go/bin/go</code>. A complete beginner guide is linked from the docs page.</p></div></section>
+<section class="section" id="deployment"><div class="container"><span class="label">04 · Public deployment checklist</span><h2>Before opening the testnet.</h2><div class="grid-3"><div class="card"><h3>Infrastructure</h3><p>DNS, TLS, firewall, VPS and a tested backup/restore procedure.</p></div><div class="card"><h3>Identity and access</h3><p>API keys, stable node IDs and public Agent endpoints reachable by Hub.</p></div><div class="card"><h3>Operations</h3><p>Health checks, logs, alerts, rollback and a real inference per seed node.</p></div></div><div class="status-banner warning"><strong>Do not skip:</strong> JSON persistence and authentication are implemented; production backup, TLS, rate limits, graceful shutdown and multi-node failure tests are still required.</div></div></section>
+<section class="section" id="risks"><div class="container"><span class="label">05 · Launch risks</span><h2>Measure before scaling.</h2><div class="table-wrap"><table><tr><th>Risk</th><th>Required mitigation</th></tr><tr><td>Hub restart loses state</td><td>Persistent store and restore test</td></tr><tr><td>Agent behind NAT</td><td>Public endpoint or pull-based routing</td></tr><tr><td>Inference timeout</td><td>Async jobs, separate engine timeout and streaming design</td></tr><tr><td>Sybil inflation</td><td>Authenticated operators, reputation and geo policy</td></tr><tr><td>Demo data confusion</td><td>Explicit dashboard fallback banner</td></tr></table></div></div></section>
+<section class="section" id="join"><div class="container"><div class="cta"><span class="label">NEXT GATE</span><h2>Make P1 production-ready.</h2><p>Complete the remaining P1 production gates, then verify a public 10-node testnet.</p><div class="button-row" style="justify-content:center"><a class="btn btn-primary" href="/docs.html">READ OPERATIONS GUIDE →</a><a class="btn btn-ghost" href="mailto:hello@uosa.io">DISCUSS TECHNICAL LAUNCH</a></div></div></div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 UOSA · Apache 2.0</span><span><a href="/">Home</a> · <a href="/docs.html">Docs</a> · <a href="/dashboard.html">Dashboard</a></span></div></div></footer><script src="/site.js"></script></body></html>

@@ -1,0 +1,40 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Go build artifacts
+*.exe
+*.test
+uosa-hub/uosa-hub
+uosa-agent/uosa-agent
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Node dependencies
+node_modules/
+
+# Local services, credentials and runtime state
+.vercel/
+.env
+.env.*
+!.env.example
+hub-state.json
+agent-outbox.json
+uosa-agent-outbox.json
+*.log
+
+# Generated Windows install directories
+uosa-windows-*/
+
+# Generated media and downloaded toolchains
+*.tar.gz
+*.tgz
+video/*
+!video/encode.sh
+!video/encode_v2.sh

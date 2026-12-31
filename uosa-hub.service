@@ -1,0 +1,19 @@
+[Unit]
+Description=UOSA Hub
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/uosa-hub
+Environment=UOSA_HUB_PORT=9000
+Environment=UOSA_HUB_STATE=/var/lib/uosa/hub-state.json
+# Set the same UOSA_HUB_API_KEY in the Hub and Agent services.
+# Environment=UOSA_HUB_API_KEY=replace-with-a-long-random-secret
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+StateDirectory=uosa
+
+[Install]
+WantedBy=multi-user.target

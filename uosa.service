@@ -1,0 +1,22 @@
+[Unit]
+Description=UOSA Agent
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/uosa-agent
+Environment=UOSA_HUB_URL=http://127.0.0.1:9000
+Environment=UOSA_AGENT_PORT=8443
+Environment=UOSA_PAIR_PORT=11434
+Environment=UOSA_AGENT_ENDPOINT=http://127.0.0.1:8443
+Environment=UOSA_AGENT_OUTBOX=/var/lib/uosa/agent-outbox.json
+# Set the same UOSA_HUB_API_KEY in the Hub and Agent services.
+# Environment=UOSA_HUB_API_KEY=replace-with-a-long-random-secret
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+StateDirectory=uosa
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+video/
+_build.py
+_sec_*.html
+full_*.png
+preview_*.png

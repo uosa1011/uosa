@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/platform", "destination": "/platform.html" },
+    { "source": "/launch", "destination": "/launch.html" },
+    { "source": "/docs", "destination": "/docs.html" },
+    { "source": "/partners", "destination": "/partners.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" }
+  ]
+}
