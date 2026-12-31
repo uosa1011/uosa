@@ -32,7 +32,8 @@
 - [ ] Publish Agent release artifacts.
 - [ ] Test `install.sh` on a fresh Ubuntu 22/24 machine.
 - [ ] Test ARM64 and AMD64 artifacts.
-- [ ] Run the Windows runtime smoke test and validate Task Scheduler on a physical Windows host.
+- [x] Run Windows Go tests and the PowerShell installer on a GitHub Windows runner.
+- [ ] Run native Windows end-to-end inference smoke and validate Task Scheduler on a Windows host.
 - [ ] Start 10 seed nodes with public endpoints.
 - [ ] Verify 24h uptime and real inference per node.
 - [ ] Verify dashboard and clean URLs in production.

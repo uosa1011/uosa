@@ -57,7 +57,7 @@ The submit response includes the assigned `node_id`. The Hub dispatches to the A
 
 ## Current limitations
 
-The JSON store is intended for small local/single-Hub deployments. Production database/backup, TLS termination, rate limits, audit logs, graceful shutdown and horizontal scaling remain launch gates. See [../TECHNICAL_LAUNCH_PLAN.md](../TECHNICAL_LAUNCH_PLAN.md).
+The JSON store is intended for small local/single-Hub deployments. Production database/backup, TLS termination, rate limits, audit logs and horizontal scaling remain launch gates; graceful shutdown is implemented and tested. See [../TECHNICAL_LAUNCH_PLAN.md](../TECHNICAL_LAUNCH_PLAN.md).
 
 ## Tests
 

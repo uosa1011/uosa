@@ -27,7 +27,7 @@ The technical wedge is a small, reproducible control plane: Hub coordinates node
 | Phase | Technical objective | Exit gate |
 |---|---|---|
 | P0 — Local prototype | Hub + Agent + tests + smoke test + docs/dashboard | Unit/race tests and `run_test.sh` pass |
-| P1 — Hardening | Persistent JSON Hub, auth, durable outbox and graceful shutdown implemented; Windows cross-builds pass; real-engine, Windows runtime and multi-node tests remain | Restart and multi-node failure tests pass |
+| P1 — Hardening | Persistent JSON Hub, auth, durable outbox and graceful shutdown implemented; Windows Go tests and installer pass in CI; real-engine, native Windows end-to-end and multi-node tests remain | Restart and multi-node failure tests pass |
 | P2 — Public testnet | VPS Hub, TLS, installer, 10 real seed nodes | 10 unique nodes online for 24h; real jobs complete |
 | P3 — Post-training proof | Multi-node fine-tuning/federated round and benchmarks | Logs and benchmark published |
 | P4 — Controlled scale | Reputation, scheduling, credits, measured scale | 1,000 nodes and 10,000 jobs targets verified |

@@ -80,7 +80,7 @@ A separate integration run connected the dashboard to a real Hub on port 19000 a
 
 ## Not covered by these tests
 
-- Physical Windows runtime and Windows Task Scheduler validation.
+- Native Windows end-to-end inference and Windows Task Scheduler validation.
 - Real GPU or real PAIR inference.
 - Public VPS/TLS deployment.
 - Production database and backup/restore.

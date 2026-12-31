@@ -150,7 +150,7 @@ It creates `.exe` binaries and `.cmd` launchers. See [docs/windows.md](docs/wind
 - Hub state is in memory unless `UOSA_HUB_STATE` is configured; JSON persistence is tested, but no production database/backup is deployed.
 - API-key authentication is optional and implemented; TLS termination and rate limits/audit logs remain production work.
 - Agent result outbox is durable; graceful Hub shutdown is implemented, while stale-job reconciliation and multi-node dropout tests remain open.
-- Windows amd64/arm64 cross-builds are checked by `test_windows_support.py`; runtime validation on a physical Windows host remains open.
+- Windows Go tests and the PowerShell installer pass in GitHub Actions; native Windows end-to-end runtime validation remains open.
 - No real PAIR/GPU verification in the automated test.
 - No federated training, credit ledger, payouts or Python SDK.
 - Token counts are character-length estimates, not billing records.

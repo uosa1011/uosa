@@ -39,7 +39,7 @@ These results prove a local software contract. They do not prove a public testne
 | Persistence | Atomic JSON works for a single Hub; no production database/backup | Production DB selection and backup/restore test |
 | Security | API key is implemented; TLS, rate limits and authorization policy remain | Reverse-proxy TLS, rate limits and audit logs |
 | Reliability | Durable outbox and graceful shutdown work; stale reconciliation and multi-node tests remain | Periodic reconciliation and multi-node tests |
-| Platform | Windows cross-builds and PowerShell installer pass; physical Windows runtime is pending | Windows smoke test and Task Scheduler validation |
+| Platform | Windows Go tests and PowerShell installer pass in GitHub Actions; native Windows end-to-end smoke remains | Native Windows end-to-end smoke test and Task Scheduler validation |
 | Inference | Real PAIR/GPU compatibility unverified | Contract test against actual engine |
 | Routing | Least-loaded assignment is simple; no priority/latency policy | Add scheduling policies after measurement |
 | Scale | Single Hub; multi-node dropout test pending | Shared persistent store and horizontal design |

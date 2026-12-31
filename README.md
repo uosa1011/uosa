@@ -5,7 +5,7 @@
 UOSA is a distributed open-model network: inference, post-training/fine-tuning and federated learning. This repository contains the current technical preview and the launch roadmap.
 
 > **Current status (2026-12-27): technical preview, not a public production testnet.**
-> Hub and Agent compile and pass local unit, race and end-to-end smoke tests. Atomic JSON persistence, API-key authentication, a durable Agent outbox and graceful Hub shutdown are implemented and tested. Windows amd64/arm64 cross-builds are covered by `test_windows_support.py`; Windows runtime and a real GPU/PAIR deployment remain launch gates. Do not present demo metrics as live network telemetry.
+> Hub and Agent compile and pass local unit, race and end-to-end smoke tests. Atomic JSON persistence, API-key authentication, a durable Agent outbox and graceful Hub shutdown are implemented and tested. Windows Go tests and the PowerShell installer pass in GitHub Actions; native Windows end-to-end inference and a real GPU/PAIR deployment remain launch gates. Do not present demo metrics as live network telemetry.
 
 [![CI](https://github.com/uosa1011/uosa/actions/workflows/ci.yml/badge.svg)](https://github.com/uosa1011/uosa/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/uosa1011/uosa)](LICENSE)
@@ -188,4 +188,4 @@ python3 _build.py
 
 ## Launch boundary
 
-The current preview provides a working local Hub + Agent, optional atomic JSON persistence, optional API-key authentication, a durable Agent outbox and graceful Hub shutdown. Windows amd64/arm64 cross-builds are covered by `test_windows_support.py`; Windows runtime validation is still required. It does **not** yet provide production TLS, verified real PAIR/GPU inference, federated training rounds, a Python SDK, payouts or a verified 1,000-node network. Production database selection, rate limits, audit logs and multi-node failure tests remain explicit milestones in [TECHNICAL_LAUNCH_PLAN.md](TECHNICAL_LAUNCH_PLAN.md).
+The current preview provides a working local Hub + Agent, optional atomic JSON persistence, optional API-key authentication, a durable Agent outbox and graceful Hub shutdown. Windows Go tests and the PowerShell installer pass in GitHub Actions; native Windows end-to-end inference validation remains a launch gate. It does **not** yet provide production TLS, verified real PAIR/GPU inference, federated training rounds, a Python SDK, payouts or a verified 1,000-node network. Production database selection, rate limits, audit logs and multi-node failure tests remain explicit milestones in [TECHNICAL_LAUNCH_PLAN.md](TECHNICAL_LAUNCH_PLAN.md).

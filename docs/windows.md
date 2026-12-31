@@ -2,7 +2,7 @@
 
 Hub and Agent are written in Go and can be built for Windows. Linux systemd unit files are not needed on Windows: the installer creates `.exe` files and `.cmd` launchers.
 
-> Windows artifacts and the PowerShell installer are checked on the development machine with PowerShell 7.4.6. Runtime validation on a physical Windows host and real GPU/PAIR inference remain separate acceptance checks.
+> Windows Go tests and the PowerShell installer pass in GitHub Actions on a Windows runner. Native Windows end-to-end inference and real GPU/PAIR inference remain separate acceptance checks.
 
 ## 1. Prerequisites
 

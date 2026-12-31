@@ -20,7 +20,7 @@
 - No verified public `hub.uosa.io` production deployment.
 - No real PAIR/GPU integration test in this repository.
 - No production database deployment, TLS termination, rate limits/audit logs or verified multi-node dropout test.
-- Windows cross-builds pass, but runtime validation on a physical Windows host and real PAIR/GPU integration remain open.
+- Windows Go tests and the PowerShell installer pass in GitHub Actions on a Windows runner; native Windows end-to-end inference and real PAIR/GPU integration remain open.
 - No federated training round, Python SDK, credit ledger, payout or 1,000-node testnet.
 - The video and old posters are concept material, not live telemetry.
 
@@ -42,6 +42,8 @@ Reverse proxy (TLS) ──▶ Hub VPS (:9000)
 The Hub is a coordination point, not a model shard. Agents remain responsible for local inference. For remote deployments, the Hub must be able to reach each agent through its registered `endpoint`.
 
 ## 3. Launch phases and gates
+
+**Estimated timeline (planning ranges, not commitments):** P1 Weeks 1–3; P2 Weeks 4–8; P3 Months 3–6; P4 Months 7–12+. Assumptions: one technical operator, the current local preview, and each phase starts only after its acceptance gate passes.
 
 ### P0 — Local prototype: complete in this snapshot
 
@@ -144,7 +146,7 @@ curl -sS -X POST http://127.0.0.1:9000/v1/jobs \
   -d '{"model":"MODEL_NAME","prompt":"Hello","max_tokens":32}'
 ```
 
-If `go` is not in `PATH`, use `/home/rooter/go/go/bin/go` on this machine.
+If `go` is not in `PATH`, install Go 1.22 or newer and rerun the commands.
 
 ## 5. Public deployment runbook
 
